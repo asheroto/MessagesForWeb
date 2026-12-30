@@ -4,6 +4,11 @@ Imports Microsoft.Web.WebView2.Core
 Public Class Main
     Dim AllowClose As Boolean = False
 
+    Private Sub Main_Load(sender As Object, e As EventArgs) Handles Me.Load
+        ' Launching the app again only activates the window by default, which does nothing while it is hidden
+        AddHandler My.Application.StartupNextInstance, Sub() DoShow()
+    End Sub
+
     Private Sub WV_NavigationCompleted(sender As Object, e As CoreWebView2NavigationCompletedEventArgs)
         Try
             If Text <> WV.CoreWebView2.DocumentTitle Then
